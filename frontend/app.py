@@ -101,6 +101,160 @@ div[data-testid="stRadio"] label:has(input:checked) {
 
 h1, h2, h3 { color: #e2e8f0 !important; }
 p, li, label { color: #94a3b8; }
+
+/* ── Floating auth page (activated via inject_auth_page_styles) ─────────── */
+.stApp:has(.auth-bg) section[data-testid="stSidebar"],
+.stApp:has(.auth-bg) [data-testid="collapsedControl"] {
+    display: none !important;
+}
+.stApp:has(.auth-bg) .main .block-container {
+    max-width: 440px !important;
+    margin: 0 auto !important;
+    padding: 2.25rem 2rem 2.5rem !important;
+    background: rgba(15, 23, 42, 0.82) !important;
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border-radius: 28px !important;
+    border: 1px solid rgba(148, 163, 184, 0.18) !important;
+    box-shadow:
+        0 32px 64px -16px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(96, 165, 250, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    animation: authFloat 5s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+}
+@keyframes authFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+.stApp:has(.auth-bg) .stApp {
+    background: #0b1220 !important;
+}
+.stApp:has(.auth-bg) header[data-testid="stHeader"] {
+    background: transparent !important;
+}
+.stApp:has(.auth-bg) [data-testid="stAppViewContainer"] > .main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 4rem);
+}
+.auth-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.auth-bg .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.45;
+    animation: orbDrift 14s ease-in-out infinite;
+}
+.auth-bg .orb-1 {
+    width: 320px; height: 320px;
+    background: #2e86ab;
+    top: -80px; left: -60px;
+}
+.auth-bg .orb-2 {
+    width: 280px; height: 280px;
+    background: #6366f1;
+    bottom: -60px; right: -40px;
+    animation-delay: -4s;
+}
+.auth-bg .orb-3 {
+    width: 200px; height: 200px;
+    background: #10b981;
+    top: 45%; left: 55%;
+    animation-delay: -7s;
+}
+@keyframes orbDrift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(24px, -20px) scale(1.05); }
+    66% { transform: translate(-16px, 16px) scale(0.95); }
+}
+.auth-brand {
+    text-align: center;
+    margin-bottom: 1.75rem;
+}
+.auth-brand .logo-ring {
+    width: 72px; height: 72px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2e86ab, #6366f1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 12px 32px rgba(46, 134, 171, 0.45);
+    animation: logoPulse 3s ease-in-out infinite;
+}
+@keyframes logoPulse {
+    0%, 100% { box-shadow: 0 12px 32px rgba(46, 134, 171, 0.45); }
+    50% { box-shadow: 0 16px 40px rgba(99, 102, 241, 0.55); }
+}
+.auth-brand h1 {
+    font-size: 1.55rem !important;
+    font-weight: 700 !important;
+    color: #f1f5f9 !important;
+    margin: 0 0 0.35rem !important;
+    letter-spacing: -0.02em;
+}
+.auth-brand p {
+    color: #94a3b8 !important;
+    font-size: 0.9rem !important;
+    margin: 0 !important;
+}
+.stApp:has(.auth-bg) div[data-testid="stTabs"] {
+    background: rgba(255,255,255,0.04);
+    border-radius: 14px;
+    padding: 4px;
+    border: 1px solid rgba(255,255,255,0.06);
+}
+.stApp:has(.auth-bg) div[data-testid="stTabs"] button {
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+.stApp:has(.auth-bg) div[data-testid="stTabs"] button[aria-selected="true"] {
+    background: linear-gradient(135deg, #2e86ab, #1e3a5f) !important;
+    color: white !important;
+}
+.stApp:has(.auth-bg) .stForm {
+    border: none !important;
+    padding: 0 !important;
+}
+.stApp:has(.auth-bg) .stTextInput label, .stApp:has(.auth-bg) .stSelectbox label {
+    color: #cbd5e1 !important;
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
+}
+.stApp:has(.auth-bg) .stTextInput>div>div>input {
+    background: rgba(255,255,255,0.06) !important;
+    border: 1px solid rgba(148, 163, 184, 0.25) !important;
+    border-radius: 12px !important;
+    padding: 0.65rem 0.85rem !important;
+    transition: border-color 0.2s, box-shadow 0.2s !important;
+}
+.stApp:has(.auth-bg) .stTextInput>div>div>input:focus {
+    border-color: #60a5fa !important;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2) !important;
+}
+.stApp:has(.auth-bg) .stButton>button[kind="primary"] {
+    border-radius: 12px !important;
+    padding: 0.65rem 1rem !important;
+    font-size: 0.95rem !important;
+    box-shadow: 0 8px 24px rgba(46, 134, 171, 0.35) !important;
+    margin-top: 0.5rem !important;
+}
+.auth-footer {
+    text-align: center;
+    margin-top: 1.25rem;
+    font-size: 0.75rem;
+    color: #64748b;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -152,80 +306,130 @@ def api(method: str, endpoint: str, **kwargs):
         return None
 
 
+def _api_error_detail(resp) -> str:
+    if resp is None:
+        return "No response from server."
+    try:
+        detail = resp.json().get("detail", "Request failed")
+    except Exception:
+        return resp.text or "Request failed"
+    if isinstance(detail, list):
+        return "; ".join(str(item.get("msg", item)) for item in detail)
+    return str(detail)
+
+
+def _complete_login(data: dict):
+    st.session_state.token = data["access_token"]
+    st.session_state.user_id = data["user_id"]
+    st.session_state.user_name = data["name"]
+    st.session_state.user_role = data["role"]
+    st.session_state.user_dept = data.get("department") or "General"
+    st.session_state.page = "dashboard"
+    st.session_state.chat_history = []
+
+
 def show_login():
     st.markdown("""
-    <div class="hero">
-      <h1>🚀 AI Onboarding Copilot</h1>
-      <p>Your intelligent guide to a successful career start</p>
+    <div class="auth-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
     </div>
+  <div class="auth-brand">
+    <div class="logo-ring">🚀</div>
+    <h1>AI Onboarding Copilot</h1>
+    <p>Sign in to continue your onboarding journey</p>
+  </div>
     """, unsafe_allow_html=True)
 
-    col1, col2, col3 = st.columns([1, 2, 1])
-    with col2:
-        tab1, tab2 = st.tabs(["🔐 Login", "✏️ Register"])
+    tab_login, tab_register = st.tabs(["Login", "Register"])
 
-        with tab1:
-            with st.form("login_form", clear_on_submit=False):
-                email = st.text_input("Email", placeholder="you@company.com")
-                password = st.text_input("Password", type="password")
-                submitted = st.form_submit_button("Login →", use_container_width=True)
-                if submitted:
-                    if not email or not password:
-                        st.error("Please enter email and password.")
-                    else:
-                        resp = api("post", "/auth/login", json={"email": email, "password": password})
-                        if resp and resp.status_code == 200:
-                            data = resp.json()
-                            st.session_state.token = data["access_token"]
-                            st.session_state.user_id = data["user_id"]
-                            st.session_state.user_name = data["name"]
-                            st.session_state.user_role = data["role"]
-                            st.session_state.user_dept = data["department"]
-                            st.session_state.page = "dashboard"
-                            st.session_state.chat_history = []
-                            st.rerun()
-                        elif resp:
-                            detail = resp.json().get("detail", "Login failed")
-                            st.error(f"❌ {detail}")
+    with tab_login:
+        with st.form("login_form", clear_on_submit=False):
+            email = st.text_input("Email", placeholder="you@company.com", key="login_email")
+            password = st.text_input("Password", type="password", placeholder="••••••••", key="login_password")
+            login_clicked = st.form_submit_button(
+                "Sign in",
+                use_container_width=True,
+                type="primary",
+            )
 
-        with tab2:
-            with st.form("register_form", clear_on_submit=False):
-                c1, c2 = st.columns(2)
-                with c1:
-                    r_name = st.text_input("Full Name")
-                    r_email = st.text_input("Email")
-                    r_emp_id = st.text_input("Employee ID")
-                    r_dept = st.text_input("Department")
-                with c2:
-                    r_designation = st.text_input("Designation / Role")
-                    r_experience = st.selectbox(
-                        "Experience Level",
-                        ["Junior", "Mid-level", "Senior", "Lead"],
+        if login_clicked:
+            email = (email or "").strip()
+            password = password or ""
+            if not email or not password:
+                st.error("Please enter your email and password.")
+            else:
+                with st.spinner("Signing in..."):
+                    resp = api(
+                        "post",
+                        "/auth/login",
+                        json={"email": email, "password": password},
                     )
-                    r_skills = st.text_input(
-                        "Skills (comma-separated)",
-                        placeholder="Python, SQL, Azure",
-                    )
-                    r_role = st.selectbox("Account Role", ["Employee", "HR", "Admin"])
-                r_password = st.text_input("Password", type="password")
-                r_submitted = st.form_submit_button("Register →", use_container_width=True)
-                if r_submitted:
-                    payload = {
-                        "name": r_name,
-                        "email": r_email,
-                        "employee_id": r_emp_id,
-                        "department": r_dept,
-                        "designation": r_designation,
-                        "experience": r_experience,
-                        "skills": r_skills,
-                        "role": r_role,
-                        "password": r_password,
-                    }
+                if resp is not None and resp.status_code == 200:
+                    _complete_login(resp.json())
+                    st.rerun()
+                elif resp is not None:
+                    st.error(f"Login failed: {_api_error_detail(resp)}")
+
+    with tab_register:
+        with st.form("register_form", clear_on_submit=False):
+            r_name = st.text_input("Full Name", placeholder="Jane Doe", key="reg_name")
+            r_email = st.text_input("Email", placeholder="you@company.com", key="reg_email")
+            r_password = st.text_input("Password", type="password", placeholder="Min. 6 characters", key="reg_password")
+            r_experience = st.selectbox(
+                "Experience Level",
+                ["Junior", "Mid-level", "Senior", "Lead"],
+                key="reg_experience",
+            )
+            r_role = st.selectbox(
+                "Account Role",
+                ["Employee", "HR", "Admin"],
+                key="reg_role",
+            )
+            register_clicked = st.form_submit_button(
+                "Create account",
+                use_container_width=True,
+                type="primary",
+            )
+
+        if register_clicked:
+            r_name = (r_name or "").strip()
+            r_email = (r_email or "").strip()
+            r_password = r_password or ""
+            if not r_name or not r_email or not r_password:
+                st.error("Please fill in full name, email, and password.")
+            elif len(r_password) < 6:
+                st.error("Password must be at least 6 characters.")
+            else:
+                payload = {
+                    "name": r_name,
+                    "email": r_email,
+                    "password": r_password,
+                    "experience": r_experience,
+                    "role": r_role,
+                }
+                with st.spinner("Creating your account..."):
                     resp = api("post", "/auth/register", json=payload)
-                    if resp and resp.status_code == 201:
-                        st.success("✅ Registration successful! Please login.")
-                    elif resp:
-                        st.error(f"❌ {resp.json().get('detail', 'Registration failed')}")
+                if resp is not None and resp.status_code == 201:
+                    with st.spinner("Signing you in..."):
+                        login_resp = api(
+                            "post",
+                            "/auth/login",
+                            json={"email": r_email, "password": r_password},
+                        )
+                    if login_resp is not None and login_resp.status_code == 200:
+                        _complete_login(login_resp.json())
+                        st.rerun()
+                    else:
+                        st.success("Account created! Please sign in on the Login tab.")
+                elif resp is not None:
+                    st.error(f"Registration failed: {_api_error_detail(resp)}")
+
+    st.markdown(
+        '<p class="auth-footer">Enterprise AI onboarding · Secure JWT authentication</p>',
+        unsafe_allow_html=True,
+    )
 
 
 def _build_nav_items():

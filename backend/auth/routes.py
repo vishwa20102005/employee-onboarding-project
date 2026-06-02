@@ -1,5 +1,6 @@
 import datetime
 import logging
+import uuid
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
@@ -19,27 +20,41 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 
+def _generate_employee_id(db: Session) -> str:
+    """Create a unique employee ID when the user does not provide one."""
+    while True:
+        candidate = f"EMP-{uuid.uuid4().hex[:8].upper()}"
+        if not db.query(User).filter(User.employee_id == candidate).first():
+            return candidate
+
+
 # ── Register ──────────────────────────────────────────────────────────────────
 @router.post("/register", response_model=UserRegisterResponse, status_code=status.HTTP_201_CREATED)
 def register(payload: UserRegisterRequest, db: Session = Depends(get_db)):
     """Register a new employee account."""
-    # Check uniqueness
     if db.query(User).filter(User.email == payload.email).first():
         raise HTTPException(status_code=400, detail="Email already registered.")
-    if db.query(User).filter(User.employee_id == payload.employee_id).first():
-        raise HTTPException(status_code=400, detail="Employee ID already in use.")
+
+    employee_id = (payload.employee_id or "").strip()
+    if employee_id:
+        if db.query(User).filter(User.employee_id == employee_id).first():
+            raise HTTPException(status_code=400, detail="Employee ID already in use.")
+    else:
+        employee_id = _generate_employee_id(db)
 
     allowed_roles = {"Employee", "HR", "Admin"}
     role = payload.role if payload.role in allowed_roles else "Employee"
+    department = (payload.department or "").strip() or "General"
+    designation = (payload.designation or "").strip() or "Employee"
 
     user = User(
-        employee_id=payload.employee_id,
-        name=payload.name,
+        employee_id=employee_id,
+        name=payload.name.strip(),
         email=payload.email,
-        department=payload.department,
-        designation=payload.designation,
-        experience=payload.experience,
-        skills=payload.skills,
+        department=department,
+        designation=designation,
+        experience=payload.experience or "Mid-level",
+        skills=payload.skills or "",
         role=role,
         password_hash=hash_password(payload.password),
     )

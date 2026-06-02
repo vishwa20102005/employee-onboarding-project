@@ -5,12 +5,12 @@ from typing import Optional, List
 class UserRegisterRequest(BaseModel):
     name: str
     email: EmailStr
-    employee_id: str
-    department: str
-    designation: str
-    experience: Optional[str] = None
-    skills: Optional[str] = None          # comma-separated
-    role: Optional[str] = "Employee"      # Employee | HR | Admin
+    employee_id: Optional[str] = None  # auto-generated if omitted
+    department: Optional[str] = None
+    designation: Optional[str] = None
+    experience: Optional[str] = "Mid-level"
+    skills: Optional[str] = None
+    role: Optional[str] = "Employee"  # Employee | HR | Admin
     password: str
 
 class UserRegisterResponse(BaseModel):

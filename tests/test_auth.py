@@ -66,11 +66,26 @@ def test_register_duplicate_email():
     assert "already registered" in resp.json()["detail"]
 
 
-def test_register_duplicate_employee_id():
-    client.post("/api/auth/register", json=VALID_USER)
-    user2 = {**VALID_USER, "email": "other@company.com"}
-    resp = client.post("/api/auth/register", json=user2)
-    assert resp.status_code == 400
+def test_register_auto_generates_employee_id():
+    payload = {k: v for k, v in VALID_USER.items() if k != "employee_id"}
+    resp = client.post("/api/auth/register", json=payload)
+    assert resp.status_code == 201
+    data = resp.json()
+    assert data["employee_id"]
+    assert data["employee_id"].startswith("EMP-")
+
+
+def test_register_minimal_fields():
+    payload = {
+        "name": "Minimal User",
+        "email": "minimal@company.com",
+        "password": "SecurePass123!",
+    }
+    resp = client.post("/api/auth/register", json=payload)
+    assert resp.status_code == 201
+    data = resp.json()
+    assert data["department"] == "General"
+    assert data["designation"] == "Employee"
 
 
 # ── Login Tests ───────────────────────────────────────────────────────────────
