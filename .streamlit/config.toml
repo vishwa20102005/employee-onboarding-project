@@ -1,0 +1,6 @@
+[client]
+# Hide Streamlit's auto multipage sidebar (we use custom navigation in app.py)
+showSidebarNavigation = false
+
+[server]
+headless = true
